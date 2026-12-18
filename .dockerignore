@@ -1,0 +1,8 @@
+node_modules
+dist
+data
+.git
+test-results
+*.log
+.env
+tools/sprite-stacking/scripts/__pycache__

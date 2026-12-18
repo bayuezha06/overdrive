@@ -1,0 +1,52 @@
+{
+  "name": "starport-overdrive",
+  "private": true,
+  "type": "module",
+  "version": "0.4.0",
+  "engines": {
+    "node": ">=22.17.0"
+  },
+  "scripts": {
+    "dev": "tsx apps/server/index.ts --dev",
+    "build": "npm run check && vite build && esbuild apps/server/index.ts --platform=node --format=esm --packages=external --bundle --outfile=dist/server.mjs",
+    "start": "node dist/server.mjs",
+    "check": "vue-tsc -p tsconfig.json --noEmit",
+    "test": "tsx --test tests/*.test.ts",
+    "audit:map": "tsx tools/map-tools/audit.ts",
+    "radio": "node tests/radio.mjs",
+    "jitter": "tsx tests/jitter.mjs",
+    "smoke": "tsx tests/browser.mjs",
+    "load": "node tests/load.mjs",
+    "drive": "node tests/drive-store.mjs",
+    "review": "node tools/asset-pipeline/review.mjs",
+    "compare": "node tools/asset-pipeline/compare.mjs",
+    "assets": "python tools/asset-pipeline/build.py",
+    "road-chase": "tsx tests/road-chase.mjs",
+    "patrol": "tsx tests/patrol.ts",
+    "workshop": "tsx tests/workshop.mjs",
+    "slalom": "tsx tools/map-tools/slalom.ts",
+    "lap": "tsx tools/map-tools/lap.ts",
+    "format": "prettier --write \"apps/**/*.{vue,ts,css}\" packages tests vite.config.ts tools/map-tools tools/asset-pipeline/review.mjs tools/asset-pipeline/compare.mjs",
+    "convoy": "tsx tests/convoy.mjs",
+    "drift": "node tests/drift.mjs",
+    "render": "node tests/render.mjs",
+    "heat": "tsx tests/heat.mjs",
+    "crowd": "tsx tests/crowd.mjs"
+  },
+  "dependencies": {
+    "vue": "3.5.47",
+    "ws": "8.23.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.17.0",
+    "@types/ws": "^8.18.1",
+    "@vitejs/plugin-vue": "6.1.1",
+    "esbuild": "0.28.2",
+    "playwright-core": "1.66.0",
+    "prettier": "^3.6.2",
+    "tsx": "4.23.16",
+    "typescript": "~5.9.3",
+    "vite": "8.4.4",
+    "vue-tsc": "^3.2.0"
+  }
+}

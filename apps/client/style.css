@@ -1,0 +1,353 @@
+@font-face {
+  font-family: fusion;
+  src: url("/fonts/fusion.woff2") format("woff2");
+  font-display: block;
+}
+* {
+  box-sizing: border-box;
+  font-style: normal;
+  font-weight: 400;
+}
+:root {
+  --cream: #fff4d9;
+  --aqua: #5efbd3;
+  --ink: #10182d;
+  --gold: #ffbd62;
+  --red: #ff726f;
+  --muted: #97adbf;
+}
+body,
+button,
+input,
+select {
+  font: 18px/1.2 fusion;
+  color: var(--cream);
+}
+body {
+  overflow: hidden;
+  user-select: none;
+}
+canvas {
+  image-rendering: pixelated;
+  display: block;
+}
+#city,
+.hud,
+.intro,
+.veil {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.hud {
+  pointer-events: none;
+  text-shadow: 2px 2px #0e152b;
+}
+.tl,
+.tr,
+.bl,
+.br,
+.center,
+.hint {
+  position: absolute;
+}
+.tl {
+  left: 26px;
+  top: 26px;
+}
+.tr {
+  right: 26px;
+  top: 26px;
+  text-align: right;
+}
+.bl {
+  left: 28px;
+  bottom: 27px;
+}
+.br {
+  right: 28px;
+  bottom: 27px;
+}
+.center,
+.hint {
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  top: 23px;
+}
+.hint,
+.badge,
+.msg,
+.loc,
+.law,
+.race,
+.purse,
+.nitro,
+.digits,
+.speed {
+  background: #0c162bef;
+  box-shadow: 0 3px #070c18;
+}
+.badge,
+.loc,
+.digits,
+.nitro,
+.rev,
+.row,
+.tabs,
+.stat,
+.price,
+header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.badge {
+  padding: 7px 12px;
+  border-left: 4px solid var(--aqua);
+}
+.tag {
+  font-size: 24px;
+}
+.tag small {
+  padding-left: 13px;
+  border-left: 2px solid #53627b;
+}
+small,
+.muted {
+  color: var(--muted);
+  font-size: 16px;
+}
+.purse {
+  margin: 3px 0;
+  padding: 5px 12px;
+  width: max-content;
+}
+b {
+  color: var(--gold);
+}
+.purse span,
+.loc,
+.nitro,
+h4 {
+  color: var(--aqua);
+}
+.helmet {
+  width: 21px;
+  height: 19px;
+  display: block;
+  background: var(--aqua);
+  clip-path: polygon(
+    25% 0,
+    75% 0,
+    75% 10%,
+    90% 10%,
+    90% 23%,
+    100% 23%,
+    100% 39%,
+    39% 39%,
+    39% 55%,
+    50% 55%,
+    50% 68%,
+    100% 68%,
+    100% 94%,
+    0 94%,
+    0 25%,
+    12% 25%,
+    12% 12%,
+    25% 12%
+  );
+}
+.clock {
+  border-left: 0;
+  border-right: 4px solid var(--aqua);
+}
+.clock em {
+  height: 16px;
+  width: 2px;
+  background: #36465d;
+}
+.bars {
+  width: 4px;
+  height: 6px;
+  background: var(--aqua);
+  box-shadow:
+    6px -3px var(--aqua),
+    6px 0 var(--aqua),
+    12px -6px var(--aqua),
+    12px 0 var(--aqua),
+    12px -9px var(--aqua);
+  margin: 7px 11px 0 0;
+}
+.sun,
+.rain {
+  height: 15px;
+  width: 15px;
+  background: var(--gold);
+  box-shadow: inset -4px -3px #f79351;
+  clip-path: polygon(
+    20% 0,
+    80% 0,
+    80% 20%,
+    100% 20%,
+    100% 80%,
+    80% 80%,
+    80% 100%,
+    20% 100%,
+    20% 80%,
+    0 80%,
+    0 20%,
+    20% 20%
+  );
+}
+.rain {
+  background: #a4ccff;
+  box-shadow: inset -4px -3px #81aef5;
+  clip-path: polygon(
+    39% 0,
+    63% 0,
+    63% 20%,
+    78% 20%,
+    78% 40%,
+    93% 40%,
+    93% 80%,
+    75% 80%,
+    75% 100%,
+    21% 100%,
+    21% 80%,
+    5% 80%,
+    5% 40%,
+    22% 40%,
+    22% 20%,
+    39% 20%
+  );
+}
+.loc {
+  padding: 5px 9px;
+}
+.loc small {
+  margin-left: auto;
+  border: 2px solid #52657b;
+  padding: 0 5px;
+  font-size: 13px;
+}
+.loc i {
+  display: block;
+  width: 11px;
+  height: 11px;
+  border: 3px solid;
+  transform: rotate(45deg);
+}
+.map {
+  width: 196px;
+  outline: 4px solid var(--ink);
+  border-top: 2px solid #45556b;
+}
+.speed {
+  padding: 4px 14px 10px;
+  transform: skew(-8deg);
+  border-right: 4px solid var(--aqua);
+}
+.digits,
+.nitro {
+  background: none;
+  box-shadow: none;
+}
+.digits {
+  font-size: 60px;
+  line-height: 1;
+  gap: 0;
+  letter-spacing: 1px;
+}
+.digits small {
+  align-self: flex-end;
+  margin: 0 14px 7px 9px;
+  font-size: 14px;
+}
+.digits strong {
+  font-size: 26px;
+  background: var(--aqua);
+  color: var(--ink);
+  padding: 4px 0;
+  text-align: center;
+  width: 32px;
+  text-shadow: none;
+}
+.rev {
+  gap: 2px;
+  margin-top: 4px;
+}
+.rev i {
+  background: #354260;
+  width: 7px;
+  height: 12px;
+}
+.rev .on {
+  background: var(--aqua);
+}
+.rev .hot {
+  background: #6a334a;
+}
+.rev .on.hot {
+  background: var(--red);
+}
+.nitro {
+  margin-top: 8px;
+  font-size: 13px;
+}
+.meter {
+  background: #303f5d;
+  height: 6px;
+  flex: 1;
+}
+.meter div {
+  background: currentColor;
+  height: 100%;
+}
+.hint {
+  top: auto;
+  bottom: 38px;
+  padding: 9px 16px;
+  border-bottom: 3px solid var(--gold);
+  white-space: pre-line;
+}
+.arrow {
+  width: 20px;
+  height: 18px;
+  background: var(--gold);
+  clip-path: polygon(0 0, 100% 50%, 0 100%, 24% 50%);
+}
+.destination {
+  justify-content: center;
+}
+.msg,
+.race,
+.law {
+  padding: 8px 12px;
+  margin: 5px auto;
+  width: fit-content;
+  white-space: pre-line;
+  line-height: 1.4;
+}
+.law {
+  color: var(--red);
+  margin-right: 0;
+  border-bottom: 3px solid;
+}
+.live-race {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  color: #ffda95;
+  border-left: 4px solid #f8a049;
+  gap: 6px;
+  margin-bottom: 7px;
+  flex-wrap: wrap;
+}
+.countdown {
+  font-size: 108px;
+  color: var(--gold);
+  text-shadow: 5px 5px #0b1022;
+  transform: skew(-9deg);
+}

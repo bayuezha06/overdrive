@@ -1,0 +1,61 @@
+import { type Body } from "../physics";
+import { type Settings } from "../game-data";
+export type Actor = Body & {
+  id: string;
+  name: string;
+  car: number;
+  m: number[];
+  keys: number;
+  police?: boolean;
+  hazard?: boolean;
+  siren?: boolean;
+};
+export type Profile = {
+  name: string;
+  car: number;
+  cash: number;
+  rep: number;
+  garage: Record<number, number[]>;
+  inventory?: Record<number, number[]>;
+  settings: Settings;
+  best: Record<string, number>;
+  stats: { races: number; wins: number; escaped: number; busted: number };
+  found: number[];
+  paid: Record<string, number>;
+};
+export type Ghost = { car: number; m: number[]; frames: number[][] };
+export type RaceView = {
+  start: number;
+  end: number;
+  t: number;
+  place: number;
+  count: number;
+  bonus?: number;
+  phase: string;
+};
+export type State = {
+  tick: number;
+  online: number;
+  me: Actor;
+  others: Actor[];
+  hour: number;
+  rain: boolean;
+  race?: RaceView;
+  heat: number;
+  law: string;
+  control: number;
+  boxed?: boolean;
+  search: number;
+  give?: number;
+  feature?: {
+    start: number;
+    end: number;
+    closes: number;
+    bonus: number;
+    count: number;
+  };
+  danger: number;
+  invite?: string;
+  events: number[];
+  ack: number;
+};
