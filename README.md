@@ -1,5 +1,7 @@
 # 街区狂飙 OVERDRIVE · 星港市
 
+**开发交接**　请先完整阅读 [CODEX_HANDOFF.md](CODEX_HANDOFF.md)，按第 9、10 节核对仓库和运行环境，再按第 11、12 节继续开发。首次从 GitHub 克隆请执行 `npm ci` 和 `npm run build`。
+
 **0.4.0 本地联机版 · 潮声海岸**　电脑横屏，建议使用 Chrome 或 Edge。城市中的在线数字只统计已登录的 WebSocket 会话。街边停车、出租车、货车、公交、巡警和幽灵车均不计入玩家人数。
 
 [灯塔和吊机对比](screenshots/shore-compare.png) · [桥塔和广场](screenshots/skyline-compare.png) · [夜市和货场](screenshots/blocks-compare.png) · [改装厂](screenshots/30-setup.png) · [从零警情升至五星](screenshots/32-chase-5.png) · [八车发车](screenshots/22-eight.png) · [追逐](screenshots/pursuit-追逐.png) · [星港地图](screenshots/16-radio.png) · [六车八方向](screenshots/cars.png) · [验收记录](docs/QA.md)

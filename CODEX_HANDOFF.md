@@ -2,7 +2,7 @@
 
 **快照日期 2026-12-18（上海时间） · 星港市 STARPORT CITY · 0.4.0「潮声海岸」本地联机版**
 
-这份文件面向没有原会话的开发者和新 Codex。项目根是包含 `package.json`、`apps/` 及本文件的目录。原工作区下的相对位置为 `outputs/overdrive/`，解压交接包后直接在解压根操作。所有命令都从这里运行。**先看第 9、10、12 节。原仓库从未提交，单独传分支、补丁或远端地址都会漏掉项目。**
+**接手入口**　请从 [muzijiuge/overdrive](https://github.com/muzijiuge/overdrive) 的 `main` 分支克隆。仓库根目录已包含 `package.json`、`apps/` 和本文件。完整阅读后，按第 9、10 节核对 Git 和运行状态，再按第 11、12 节继续开发。接收方无需原 Codex 会话或本地压缩包。
 
 | 阅读标记 | 证据范围 |
 |---|---|
@@ -251,7 +251,7 @@ node_modules/.bin/tsx -e "import {arrival} from './apps/server/races'; console.l
 
 ## 8. 最近修改的文件与改动依据
 
-**复核方式**　没有可查询的本地提交历史。以下是原工作区相邻目录两个留存 ZIP 按相对路径和逐文件 SHA-256 比较的结果。只说明包之间的内容变化，不推断作者、提交号、顺序或改动时间。两份旧包都不要求接收方持有。
+**复核方式**　首次入库前没有可查询的本地提交历史。以下是原工作区相邻目录两个留存 ZIP 按相对路径和逐文件 SHA-256 比较的结果。只说明包之间的内容变化，不推断作者、提交号、顺序或改动时间。两份旧包都不要求接收方持有。
 
 | 基线文件 | SHA-256 |
 |---|---|
@@ -273,13 +273,34 @@ node_modules/.bin/tsx -e "import {arrival} from './apps/server/races'; console.l
 | `package.json`、`package-lock.json` | 版本与脚本入口、锁文件同步 |
 | `ARCHITECTURE.md`、`ART_DIRECTION.md`、`ASSET_LICENSES.md`、`CHANGELOG.md`、`DEVELOPMENT_PLAN.md`、`GAME_DESIGN.md`、`PROGRESS.md`、`README.md`、`docs/QA.md` | 架构、视觉与授权、规则、运行说明、下一轮计划和历史验收 |
 
-**本次交接的新增**　仅在项目根增加 `CODEX_HANDOFF.md`。原 0.4.0 包共 231 个普通文件，其中 196 个非忽略文件、16 个 dist 文件、19 个 ws 运行文件，写文档前与当前目录同名文件逐一比对，字节全部一致。本轮构建和素材生成在独立目录运行。原项目内游戏代码、美术、旧版本压缩包和玩家存档未改动。
+**首个提交前的交接整理**　在项目根增加 `CODEX_HANDOFF.md`。原 0.4.0 包共 231 个普通文件，其中 196 个非忽略文件、16 个 dist 文件、19 个 ws 运行文件，写文档前与当前目录同名文件逐一比对，字节全部一致。本轮构建和素材生成在独立目录运行。原项目内游戏代码、美术、旧版本压缩包和玩家存档未改动。
 
-## 9. Git 现场、保全与移交清单
+## 9. Git 仓库、基线和移交清单
 
-**12 月 18 日原工作区实查**　父目录不属于本项目仓库。项目内有 `.git`，当前为 `main`，`branch.oid (initial)`。**HEAD 尚无任何 Commit，无法提供提交哈希。** 没有远端、标签或已有提交分支引用。版本号来自 npm 清单，不能当作 Git 标签。暂存 0，已跟踪文件 0，交接文件加入前有 196 个未跟踪非忽略文件，加入后为 197 个。`git diff` 空白不能说明已保存。
+**远程仓库**　[github.com/muzijiuge/overdrive](https://github.com/muzijiuge/overdrive)，默认分支 `main`。请在准备放置项目的父目录执行以下命令。已经克隆的开发者直接进入仓库核对状态，保留本地改动。
 
-| 范围 | 加入本文件后的预期非忽略文件数 |
+~~~powershell
+git clone https://github.com/muzijiuge/overdrive.git
+cd overdrive
+git status --short --branch
+git log -2 --oneline
+git rev-parse HEAD
+git ls-files -- CODEX_HANDOFF.md
+~~~
+
+**0.4.0 源码基线**　首个提交 [`d96f2fe27e44d8bfe889dcac6a35f14fc899871d`](https://github.com/muzijiuge/overdrive/commit/d96f2fe27e44d8bfe889dcac6a35f14fc899871d) 保存了交接包中全部 197 个非忽略文件。提交前已逐一核对内容。紧接着的一次文档提交更新了本文件和 README 的接手说明。请使用 `main` 上的最新文档。后续有开发提交时，以 `git rev-parse HEAD` 输出为实际版本。
+
+**历史说明**　12 月 18 日最初盘点时，原目录 `outputs/overdrive/` 只有未提交文件、没有远端。那一状态只描述首次入库之前的现场。0.1 至 0.3 的开发历史未录入 Git。npm 版本 0.4.0 没有对应的 Git 标签。可以在仓库根目录运行以下只读命令验证基线。
+
+~~~powershell
+git rev-parse "d96f2fe^{tree}"
+(git ls-tree -r --name-only d96f2fe | Measure-Object).Count
+git diff --name-status d96f2fe HEAD
+~~~
+
+预期基线目录树 ID 为 `14c893b43785cbd111a5d14f283a651429912a99`，共 197 个文件。最初交接时与基线的差异只有 `CODEX_HANDOFF.md` 和 `README.md`。
+
+| 范围 | 基线文件数 |
 |---|---:|
 | 根目录配置、启动、文档和构建说明 | 19 |
 | apps / assets / packages | 44 / 12 / 7 |
@@ -287,44 +308,10 @@ node_modules/.bin/tsx -e "import {arrival} from './apps/server/races'; console.l
 | deployment / docs | 2 / 1 |
 | 总计 | 197 |
 
-在已确认来源可信的原目录检查。普通 Git 正常时无需所有者例外。隔离账户遇到 `dubious ownership` 时，本次只对该次命令和这个绝对目录指定 `safe.directory`，没有永久修改 Git 配置。
-
-~~~powershell
-git status --short --branch --untracked-files=all
-git ls-files
-git remote
-git tag --list
-$repo = (Get-Location).Path.Replace("\","/")
-git --no-optional-locks -c "safe.directory=$repo" status --porcelain=v2 --branch --untracked-files=no
-(git --no-optional-locks -c "safe.directory=$repo" ls-files --others --exclude-standard | Measure-Object).Count
-~~~
-
-**可直接传的文件**　原机项目同级 `OVERDRIVE-0.4.0-handoff.zip` 为交接用副本，包含上述源码、文档、素材和测试，加上运行所需预构建 dist 与 node_modules/ws，共 232 个文件。ZIP 不含 .git，接收方解压后没有分支或提交记录。旧 `OVERDRIVE-0.4.0.zip` 缺本文件。无需移交外层工作区、以前的 ZIP、会话内容、原机缓存或复测目录。
-
-**若用 Git 交付**　请由有权限的交接人建立首个可恢复基线。本次未暂存、提交、打标签或推送。下列是当前快照的显式清单，先 dry run，再检查新增文件名和内容。接收者若已有同源仓库，先核对远端和历史，不要覆盖。仅有 ZIP 且确需建立全新仓库时才先执行 `git init -b main`。
-
-~~~powershell
-$paths = @(
-  'apps','assets','deployment','docs','packages','screenshots','tests','tools',
-  '.dockerignore','.env.example','.gitignore','Dockerfile','compose.yaml',
-  'package.json','package-lock.json','tsconfig.json','vite.config.ts','Start-Overdrive.cmd',
-  'ARCHITECTURE.md','ART_DIRECTION.md','ASSET_LICENSES.md','CHANGELOG.md',
-  'DEVELOPMENT_PLAN.md','GAME_DESIGN.md','PROGRESS.md','README.md','CODEX_HANDOFF.md'
-)
-git add --dry-run -- $paths
-# 交接人逐项确认后才执行以下写入
-git add -- $paths
-git diff --cached --stat
-git diff --cached --name-only
-git status --short --branch
-# 核查暂存内容和 Git 作者身份后，交接人可创建本地基线
-git commit -m "保存 OVERDRIVE 0.4.0 源码、资源、验收基线与交接文档"
-git rev-parse HEAD
-~~~
-
-- 必须包含锁文件、原始四视图、生成条带和 public 副本、字体与全部许可、第三方工具、截图基线、部署文件、`.env.example` 及文档。正常情况下应有 197 个待入库文件。版本控制中的截图用于证据和回归。
-- 排除 `.env`、本地数据库及 WAL/SHM、用户存档、浏览器身份、`data/`、`node_modules/`、`dist/`、`*.log`、`__pycache__/` 和 `test-results/`。不要强行提交忽略目录。离线包携带少量可运行产物是为便利启动。仓库应由锁文件重建这些产物。
-- 若原持有人还要保留个人游戏进度，另行私下备份并保护其原始站点数据和一致的 SQLite 存档，不要将其加入交付包。未获明确授权不要向外部仓库发布代码或传送玩家数据。
+- **仓库已包含**　锁文件、原始四视图、生成条带和 public 副本、字体与许可、第三方工具、截图基线、部署文件、`.env.example` 和全部交接文档。基线截图用于回归。通过 Git 克隆即可按第 10 节构建。
+- **本机离线包**　原持有人另存有 `OVERDRIVE-0.4.0-handoff.zip`，内含首次提交的 197 个文件、16 个 dist 文件和 19 个 ws 运行文件。这个 232 文件的压缩包没有 Git 元数据，内附的文档记录的是提交前状态。它与 GitHub 自动生成的源码 ZIP 内容不同。通过 GitHub 下载源码时应执行 `npm ci` 和 `npm run build`。
+- **继续维护**　提交前查看 `git status --short --untracked-files=all` 和 `git diff --cached --stat`。排除 `.env`、账户凭据、数据库与 WAL/SHM、用户存档、`data/`、`node_modules/`、`dist/`、`*.log`、`__pycache__/` 和 `test-results/`。自定义 DATA_DIR 时额外检查其路径。
+- **Windows 权限提示**　如果可信目录因隔离账户不同出现 `dubious ownership`，可用 `$repo = (Get-Location).Path.Replace("\","/")` 后执行 `git -c "safe.directory=$repo" status --short --branch`。这一例外只作用于单次命令。
 
 ## 10. 编译、启动、运行、测试及实际结果
 
@@ -459,7 +446,7 @@ Remove-Item Env:LOAD_N,Env:LOAD_MS
 
 | 优先级 | 工作 | 可接受的交付证据 |
 |---|---|---|
-| P0 保全 | 核对交接包、保留不可变的 0.4 基线和授权文件。按团队流程建立首个提交。新机器复建并跑双端 | 可追溯的基线、独立构建、37 项既有用例和 smoke 结果。排除玩家数据 |
+| P0 保全 | 核对第 9 节的 0.4 源码基线和授权文件。保留旧版截图与回归记录。新机器复建并跑双端 | 可追溯的基线、独立构建、37 项既有用例和 smoke 结果。排除玩家数据 |
 | P0 竞速正确性 | 先补 R1 函数与世界结算用例，修复终点边界并明确相切、等时和平局规则。复查冲线和被捕同刻、离线保留和复位 | 修复前失败、修复后通过的用例，路线不设检查点，双端和八车均无重复或遗漏计奖 |
 | P1 城市与像素品质 | 重点巡检灯塔至桥头、夜市斜街、商业广场和货场的建筑朝向、路口、转角、店门与摆件。扩展车身包络检查，修正 A1 和 compare 标题 | 固定机位前后图、两种镜头转动实驾，干湿昼夜、地图审计与绕城结果，保留有意义的差异图 |
 | P1 驾驶与成长 | 六车加原厂/山猫/雨燕/长风做定圆、连续反打、制动和出口速度矩阵。收集不同熟练度驾驶反馈。逐项核对套件购买、还原、重登和旧档 | 同一初始速度与输入的曲线或表格、手感记录、服务端余额和库存断言。不能只看均值 |
